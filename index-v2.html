@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishnu Priyan T · vux06</title>
+<meta name="description" content="Vishnu Priyan T (vux06), independent security researcher from Chennai. Web application security, bug bounty, and self-directed AI/ML research.">
+<meta name="theme-color" content="#0f0e0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff5a1f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='15' fill='%230f0e0d'%3Evx%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0d;
+    --s1: #181715;
+    --s2: #211f1c;
+    --ink: #f1ede4;
+    --ink-2: #c8c2b6;
+    --muted: #8d877b;
+    --line: #2b2925;
+    --or: #ff5a1f;
+    --or-2: #ff7a45;
+    --or-dim: rgba(255, 90, 31, .12);
+
+    --sans: "Schibsted Grotesk", ui-sans-serif, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --px: "Silkscreen", var(--mono);
+
+    --wrap: 1180px;
+    --gutter: clamp(20px, 5vw, 56px);
+    --ease: cubic-bezier(.2, .7, .1, 1);
+    --r-card: 18px;
+    --r-chip: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--or); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  h1, h2, h3 { margin: 0; font-weight: 700; }
+  :focus-visible { outline: 2px solid var(--or); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  .or { color: var(--or); }
+  .mono { font-family: var(--mono); font-size: 13px; }
+
+  /* pixel icons */
+  .pi svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; fill: currentColor; }
+  .pi .a { fill: var(--or); }
+  .pi { display: inline-block; flex: none; }
+
+  /* label used above section headings */
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 400 12px/1 var(--px); text-transform: uppercase; letter-spacing: .04em; color: var(--or);
+  }
+  .kicker::before { content: ""; width: 8px; height: 8px; background: var(--or); }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 14, 13, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent; transition: border-color .2s, padding .2s;
+  }
+  .topbar.scrolled { border-bottom-color: var(--line); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
+  section { scroll-margin-top: 24px; }
+  .brand { font-weight: 700; font-size: 17px; display: inline-flex; align-items: center; gap: 10px; }
+  .seal { width: 24px; height: 24px; border-radius: 6px; background: var(--or); color: var(--bg); font: 700 11px/24px var(--sans); text-align: center; }
+  .top nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; background: var(--s1); border: 1px solid var(--line); padding: 4px; border-radius: 999px; }
+  .top nav a { color: var(--ink-2); font-size: 14px; padding: 7px 14px; border-radius: 999px; white-space: nowrap; transition: color .15s, background .15s; }
+  .top nav a:hover { color: var(--bg); background: var(--or); }
+  .top nav a[aria-current="true"] { color: var(--ink); background: var(--s2); }
+  .top nav a[aria-current="true"]:hover { color: var(--bg); background: var(--or); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: clamp(48px, 9vw, 112px); padding-bottom: clamp(64px, 9vw, 112px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+  .hero h1 { font-size: clamp(52px, 9vw, 120px); line-height: .92; letter-spacing: -0.04em; font-weight: 800; }
+  .hero h1 span { display: block; }
+  .hero h1 .t { display: inline; color: var(--or); }
+  .lede { margin-top: 36px; max-width: 32ch; font-size: clamp(20px, 2.1vw, 25px); line-height: 1.4; color: var(--ink-2); letter-spacing: -0.01em; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .lede em { font-style: normal; color: var(--or); }
+  .hero-cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--or); color: var(--bg); padding: 13px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; transition: background .15s, transform .15s var(--ease);
+  }
+  .btn:hover { background: var(--ink); }
+  .btn:active { transform: scale(.98); }
+  .btn .pi { width: 14px; height: 14px; }
+  .btn .pi .a { fill: currentColor; }
+  .chip-link {
+    display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 11px 14px; border-radius: 999px;
+    background: var(--s1); border: 1px solid var(--line); font-size: 15px; font-weight: 500;
+    transition: border-color .15s, color .15s;
+  }
+  .chip-link .pi { width: 18px; height: 18px; }
+  .chip-link:hover { border-color: var(--or); color: var(--or); }
+
+  .status {
+    background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden;
+  }
+  .status-top { padding: 22px 24px; background: var(--or); color: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .status-top b { font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
+  .status-top span { font-weight: 600; font-size: 15px; line-height: 1.3; max-width: 15ch; }
+  .status-top .pi { width: 40px; height: 40px; }
+  .status-top .pi svg { fill: var(--bg); }
+  .status-top .pi .a { fill: var(--bg); }
+  .status dl { margin: 0; padding: 8px 24px 14px; }
+  .status dl div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 10px 0; font-size: 15px; }
+  .status dl div + div { border-top: 1px dashed var(--line); }
+  .status dt { color: var(--muted); }
+  .status dd { margin: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--ease) forwards; }
+    .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; } .rise.d3 { animation-delay: .28s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(72px, 9vw, 120px) 0; }
+  .head { display: flex; flex-direction: column; gap: 18px; margin-bottom: 44px; }
+  h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
+  h2 .or { color: var(--or); }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+  .prose { color: var(--ink-2); max-width: 58ch; font-size: 18px; }
+  .prose p + p { margin-top: 18px; }
+  .prose b { color: var(--ink); font-weight: 600; }
+  .now { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card); padding: 26px; }
+  .now h3 { font: 400 12px/1 var(--px); text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  .now ul { margin-top: 18px; display: grid; gap: 14px; }
+  .now li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; font-size: 16px; }
+  .now li .pi { width: 34px; height: 34px; padding: 7px; border-radius: 9px; background: var(--or-dim); }
+  .now li .pi svg { fill: var(--or); }
+
+  /* work */
+  .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card);
+    padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 16px;
+    transition: border-color .2s, transform .25s var(--ease), background .2s;
+  }
+  a.card:hover, .card.link:hover { border-color: var(--or); transform: translateY(-3px); }
+  .card h3 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.025em; line-height: 1.05; }
+  .card p { color: var(--ink-2); }
+  .card .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: var(--r-chip); background: var(--or-dim); color: var(--or-2); }
+  .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .go .pi { width: 12px; height: 12px; transition: transform .2s var(--ease); }
+  .go .pi svg { fill: var(--or); }
+  .card:hover .go .pi { transform: translate(2px, -2px); }
+  .soon { font: 400 11px/1 var(--px); text-transform: uppercase; padding: 8px 10px; border: 1px dashed var(--or); color: var(--or); border-radius: var(--r-chip); }
+  .w-mei { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+  .w-mei > div:first-child { display: flex; flex-direction: column; gap: 16px; }
+  .w-key { grid-column: span 6; }
+  .w-rag { grid-column: span 6; }
+
+  .pipe { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .pipe-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .node { font: 500 13px/1 var(--mono); padding: 10px 12px; border-radius: 10px; background: var(--s2); color: var(--ink); border: 1px solid var(--line); }
+  .node.hot { background: var(--or); color: var(--bg); border-color: var(--or); }
+  .arr { width: 18px; height: 10px; flex: none; }
+  .arr svg { fill: var(--or); }
+  .pipe small { color: var(--muted); font-size: 13px; }
+
+  /* research */
+  .res-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; }
+  .bugs { background: var(--or); color: var(--bg); border-radius: var(--r-card); padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 22px; }
+  .bugs b { font-size: clamp(80px, 10vw, 136px); line-height: .85; letter-spacing: -0.06em; font-weight: 800; }
+  .bugs p { font-size: 19px; font-weight: 600; line-height: 1.35; max-width: 30ch; }
+  .bug-row { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; max-width: 460px; }
+  .bug-row .pi { width: 100%; aspect-ratio: 1; }
+  .bug-row .pi svg { fill: var(--bg); }
+  .bug-row .pi .a { fill: var(--bg); }
+  .bug-row .plus { display: grid; place-items: center; font: 400 18px/1 var(--px); }
+  .focus { display: flex; flex-wrap: wrap; gap: 8px; }
+  .focus span { font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 999px; background: rgba(15,14,13,.14); }
+
+  .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .prof {
+    background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; gap: 22px; transition: border-color .15s, background .15s;
+  }
+  .prof .pi { width: 30px; height: 30px; }
+  .prof .pi svg { fill: var(--ink); }
+  .prof b { font-weight: 600; display: block; }
+  .prof span { color: var(--muted); font: 400 13px/1.3 var(--mono); }
+  .prof:hover { border-color: var(--or); }
+  .prof:hover .pi svg { fill: var(--or); }
+  .prof.wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 16px; }
+
+  .ai {
+    margin-top: 18px; background: var(--ink); color: var(--bg); border-radius: var(--r-card);
+    padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 56px;
+  }
+  .ai h3 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.03em; line-height: 1.04; }
+  .ai h3 .or { color: #e04a12; }
+  .ai .note { margin-top: 14px; display: inline-block; font: 400 11px/1 var(--px); text-transform: uppercase; padding: 8px 10px; border-radius: var(--r-chip); background: #e04a12; color: var(--ink); }
+  .ai p { color: #3a3732; font-size: 17px; }
+  .ai ul { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ai li { background: #e6e1d6; border-radius: 12px; padding: 14px 16px; font-weight: 600; font-size: 15px; line-height: 1.35; display: flex; gap: 12px; align-items: flex-start; }
+  .ai li i { flex: none; width: 8px; height: 8px; margin-top: .45em; background: #e04a12; }
+
+  /* knowledge */
+  .kgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .kcard { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .kcard header { display: flex; align-items: center; gap: 12px; }
+  .kcard .pi { width: 40px; height: 40px; padding: 8px; border-radius: 10px; background: var(--or); }
+  .kcard .pi svg { fill: var(--bg); }
+  .kcard .pi .a { fill: var(--bg); opacity: .5; }
+  .kcard h3 { font-size: 18px; letter-spacing: -0.01em; }
+  .kcard ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kcard li { font-size: 14px; padding: 7px 11px; border-radius: var(--r-chip); background: var(--s2); color: var(--ink-2); transition: background .15s, color .15s; }
+  .kcard li:hover { background: var(--or-dim); color: var(--or-2); }
+
+  .cred { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cred .card { flex-direction: row; align-items: center; gap: 20px; }
+  .cred .pi { width: 48px; height: 48px; }
+  .cred .pi svg { fill: var(--ink); }
+  .cred small { font: 400 11px/1 var(--px); text-transform: uppercase; color: var(--or); display: block; margin-bottom: 8px; }
+  .cred b { font-size: 18px; font-weight: 700; display: block; line-height: 1.25; }
+  .cred span { color: var(--muted); font-size: 15px; }
+
+  /* contact */
+  .contact-box { background: var(--s1); border: 1px solid var(--line); border-radius: 24px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px; align-items: end; }
+  .contact-box .prose { margin-top: 18px; }
+  .mail { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; font-size: clamp(18px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; transition: color .15s; }
+  .mail .pi { width: 32px; height: 28px; }
+  .mail .pi svg { fill: var(--ink); }
+  .mail:hover { color: var(--or); }
+  .icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ic {
+    aspect-ratio: 1.15; border-radius: 16px; background: var(--bg); border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    transition: background .18s, border-color .18s, transform .2s var(--ease);
+  }
+  .ic .pi { width: 40px; height: 40px; }
+  .ic .pi svg { fill: var(--ink); transition: fill .18s; }
+  .ic span { font: 400 11px/1 var(--px); text-transform: uppercase; color: var(--muted); transition: color .18s; }
+  .ic:hover { background: var(--or); border-color: var(--or); transform: translateY(-3px); }
+  .ic:hover .pi svg, .ic:hover .pi .a { fill: var(--bg); }
+  .ic:hover span { color: var(--bg); }
+  .end { height: clamp(40px, 6vw, 72px); }
+
+  /* responsive */
+  @media (max-width: 980px) {
+    .hero-grid, .about-grid, .res-grid, .contact-box, .ai { grid-template-columns: 1fr; }
+    .status { max-width: 480px; }
+    .w-mei { grid-template-columns: 1fr; }
+    .w-key, .w-rag { grid-column: span 12; }
+    .kgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .top nav a.hide-sm { display: none; }
+    .top nav a { padding: 7px 11px; }
+    .kgrid, .cred, .ai ul { grid-template-columns: 1fr; }
+    .profiles { grid-template-columns: 1fr 1fr; }
+    .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ic .pi { width: 30px; height: 30px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="topbar" id="topbar"><div class="wrap top">
+  <a class="brand" href="#top" aria-label="vux06, back to top"><span class="seal" aria-hidden="true">vx</span>vux06</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#research">Research</a>
+    <a href="#knowledge" class="hide-sm">Knowledge</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1 class="rise"><span>Vishnu</span><span>Priyan <span class="t">T</span></span></h1>
+        <p class="lede rise d1"><strong>Independent security researcher.</strong> I find and report vulnerabilities in web applications, and lately I&rsquo;ve been teaching myself how machine learning systems work, <em>and how they break.</em></p>
+        <div class="hero-cta rise d2">
+          <a class="btn" href="#contact">Get in touch <span class="pi" data-px="arrow"></span></a>
+          <a class="chip-link" href="https://drive.google.com/file/d/14U3Z8imJHVObiOtUtmphAsr1L0YfWMhz/view?usp=sharing" target="_blank" rel="noopener"><span class="pi" data-px="doc"></span>Resume</a>
+          <a class="chip-link" href="https://github.com/vux06" target="_blank" rel="noopener"><span class="pi" data-px="github"></span>GitHub</a>
+        </div>
+      </div>
+      <aside class="status rise d3" aria-label="Quick facts">
+        <div class="status-top"><b>10+</b><span>security bugs found and reported</span><span class="pi" data-px="bug"></span></div>
+        <dl>
+          <div><dt>Location</dt><dd>Chennai, India</dd></div>
+          <div><dt>Handle</dt><dd>vux06</dd></div>
+          <div><dt>Currently into</dt><dd>AI and Security</dd></div>
+          <div><dt>Local time</dt><dd><span id="clock" class="mono" style="font-size:14px">IST</span></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="head"><span class="kicker">About</span><h2>I&rsquo;ve always worked on <span class="or">my own terms.</span></h2></div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>I&rsquo;m Vishnu, a security researcher from Chennai. I&rsquo;ve never been part of a security team; everything I know comes from <b>reading code, testing real applications inside bug bounty scopes, and playing CTFs.</b></p>
+          <p>Most of my time goes into web application security: access control, APIs and the places where business logic and authentication don&rsquo;t quite line up. Lately I&rsquo;ve also been digging into <b>AI and ML</b>, not for a job, just to understand it properly: how retrieval works, what it takes to run a model locally, and what new attack surface these systems bring.</p>
+        </div>
+        <div class="now">
+          <h3>Right now</h3>
+          <ul>
+            <li><span class="pi" data-px="bug"></span>Hunting on HackerOne and Bugcrowd</li>
+            <li><span class="pi" data-px="chip"></span>Building a local RAG setup</li>
+            <li><span class="pi" data-px="shield"></span>Reading up on LLM security</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="head"><span class="kicker">Work</span><h2>Things I&rsquo;ve <span class="or">built.</span></h2></div>
+      <div class="work-grid">
+
+        <a class="card w-mei" href="https://github.com/vux06/mei-mei" target="_blank" rel="noopener">
+          <div>
+            <h3>Mei Mei</h3>
+            <p>A hands-free voice assistant for Linux. Wake word, speech-to-text and voice run locally; an LLM handles the reasoning and can operate the desktop.</p>
+            <div class="foot">
+              <div class="tags"><span>Python</span><span>Whisper</span><span>Piper TTS</span><span>LLM agent</span></div>
+              <span class="go">Repo <span class="pi" data-px="arrow"></span></span>
+            </div>
+          </div>
+          <div class="pipe" aria-hidden="true">
+            <div class="pipe-row">
+              <span class="node">mic</span><span class="arr" data-px="right"></span>
+              <span class="node">wake word</span><span class="arr" data-px="right"></span>
+              <span class="node">Whisper</span><span class="arr" data-px="right"></span>
+              <span class="node hot">LLM</span><span class="arr" data-px="right"></span>
+              <span class="node">Piper</span>
+            </div>
+            <small>Everything except the reasoning step runs on the machine.</small>
+          </div>
+        </a>
+
+        <a class="card w-key" href="https://github.com/vux06/Advanced-Keylogger" target="_blank" rel="noopener">
+          <h3>Keylogger in Python</h3>
+          <p>A keylogger that records keystrokes, clipboard and screenshots and reports them to a Telegram bot. Written for learning and authorised testing.</p>
+          <div class="foot">
+            <div class="tags"><span>Python</span><span>pynput</span><span>Telegram Bot API</span></div>
+            <span class="go">Repo <span class="pi" data-px="arrow"></span></span>
+          </div>
+        </a>
+
+        <!-- TODO: when the repo is ready, change this <div class="card w-rag"> into
+             <a class="card w-rag" href="https://github.com/vux06/REPO" target="_blank" rel="noopener"> (and </div> to </a>),
+             and replace the "Link soon" badge with: <span class="go">Repo <span class="pi" data-px="arrow"></span></span> -->
+        <div class="card w-rag">
+          <h3>Local RAG</h3>
+          <p>A small retrieval-augmented generation setup in Python that answers questions over my own documents with a local LLM, nothing sent to an API.</p>
+          <div class="foot">
+            <div class="tags"><span>Python</span><span>Embeddings</span><span>Vector search</span><span>Local LLM</span></div>
+            <span class="soon">Link soon</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="head"><span class="kicker">Research</span><h2>Security first, and now <span class="or">a bit of AI.</span></h2></div>
+      <div class="res-grid">
+        <div class="bugs">
+          <b>10+</b>
+          <p>vulnerabilities found and reported through bug bounty programs and responsible disclosure.</p>
+          <div class="bug-row" aria-hidden="true">
+            <span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span>
+            <span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span><span class="pi" data-px="bug"></span>
+            <span class="plus">+</span>
+          </div>
+          <div class="focus">
+            <span>IDOR and BOLA</span><span>API and auth flaws</span><span>XSS</span><span>SQL injection</span><span>SSRF</span><span>Business logic</span><span>Recon</span>
+          </div>
+        </div>
+        <div class="profiles">
+          <a class="prof" href="https://hackerone.com/vux06" target="_blank" rel="noopener"><span class="pi" data-px="h1"></span><div><b>HackerOne</b><span>@vux06</span></div></a>
+          <a class="prof" href="https://bugcrowd.com/h/vux06" target="_blank" rel="noopener"><span class="pi" data-px="bug"></span><div><b>Bugcrowd</b><span>@vux06</span></div></a>
+          <a class="prof" href="https://ctftime.org/user/238180" target="_blank" rel="noopener"><span class="pi" data-px="flag"></span><div><b>CTFtime</b><span>238180</span></div></a>
+          <a class="prof" href="https://tryhackme.com/p/vux06" target="_blank" rel="noopener"><span class="pi" data-px="target"></span><div><b>TryHackMe</b><span>vux06</span></div></a>
+        </div>
+      </div>
+
+      <div class="ai">
+        <div>
+          <h3>AI / ML,<br><span class="or">self-taught.</span></h3>
+          <span class="note">Not a job, just learning</span>
+        </div>
+        <div>
+          <p>I started with the plumbing: running models on my own machine and wiring them into tools I actually use. What I&rsquo;m working through right now:</p>
+          <ul>
+            <li><i></i>Retrieval: chunking, embeddings, vector search</li>
+            <li><i></i>Running and evaluating local LLMs</li>
+            <li><i></i>Speech models for on-device voice</li>
+            <li><i></i>LLM security: prompt injection and tool misuse</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE -->
+  <section id="knowledge">
+    <div class="wrap">
+      <div class="head"><span class="kicker">Knowledge</span><h2>What I <span class="or">work with.</span></h2></div>
+      <div class="kgrid">
+        <div class="kcard">
+          <header><span class="pi" data-px="shield"></span><h3>Security</h3></header>
+          <ul><li>OWASP Top 10</li><li>OWASP API Top 10</li><li>Burp Suite</li><li>Nmap</li><li>Wireshark</li><li>Metasploit</li></ul>
+        </div>
+        <div class="kcard">
+          <header><span class="pi" data-px="chip"></span><h3>AI / ML</h3></header>
+          <ul><li>RAG pipelines</li><li>Embeddings</li><li>Vector search</li><li>Local LLM inference</li><li>Whisper and Piper</li><li>Agent tool use</li><li>Prompt injection</li></ul>
+        </div>
+        <div class="kcard">
+          <header><span class="pi" data-px="code"></span><h3>Programming</h3></header>
+          <ul><li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>Node.js</li><li>Express.js</li><li>HTML</li><li>CSS</li><li>Bash</li><li>SQL</li></ul>
+        </div>
+        <div class="kcard">
+          <header><span class="pi" data-px="stack"></span><h3>Systems</h3></header>
+          <ul><li>Linux</li><li>Kali Linux</li><li>Git</li><li>GitHub</li><li>Docker</li><li>VS Code</li><li>Vim</li><li>Postman</li><li>npm</li><li>pip and venv</li><li>SSH</li></ul>
+        </div>
+      </div>
+
+      <div class="cred">
+        <!-- Certifications: duplicate this card per cert -->
+        <div class="card">
+          <span class="pi" data-px="badge"></span>
+          <div><small>Certification</small><b>Coming soon</b><span>In progress</span></div>
+        </div>
+        <div class="card">
+          <span class="pi" data-px="cap"></span>
+          <div><small>Education</small><b>B.Tech, Computer Science and Engineering</b><span>Anand Institute of Higher Technology, Chennai</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <span class="kicker">Contact</span>
+          <h2 style="margin-top:18px">Found my profile interesting? <span class="or">Let&rsquo;s talk.</span></h2>
+          <p class="prose">Open to security research, collaborations and conversations about bugs or AI. Email is the fastest way to reach me.</p>
+          <a class="mail" href="mailto:vishnuthiyagarajan@gmail.com"><span class="pi" data-px="mail"></span><span>vishnuthiyagarajan@<wbr>gmail.com</span></a>
+        </div>
+        <nav class="icons" aria-label="Elsewhere">
+          <a class="ic" href="https://github.com/vux06" target="_blank" rel="noopener"><span class="pi" data-px="github"></span><span>GitHub</span></a>
+          <a class="ic" href="https://www.linkedin.com/in/vishnupriyant-/" target="_blank" rel="noopener"><span class="pi" data-px="linkedin"></span><span>LinkedIn</span></a>
+          <a class="ic" href="https://hackerone.com/vux06" target="_blank" rel="noopener"><span class="pi" data-px="h1"></span><span>HackerOne</span></a>
+          <a class="ic" href="https://wa.me/917010375926" target="_blank" rel="noopener"><span class="pi" data-px="chat"></span><span>WhatsApp</span></a>
+          <a class="ic" href="mailto:vishnuthiyagarajan@gmail.com"><span class="pi" data-px="mail"></span><span>Email</span></a>
+          <a class="ic" href="https://drive.google.com/file/d/14U3Z8imJHVObiOtUtmphAsr1L0YfWMhz/view?usp=sharing" target="_blank" rel="noopener"><span class="pi" data-px="doc"></span><span>Resume</span></a>
+        </nav>
+      </div>
+    </div>
+    <div class="end"></div>
+  </section>
+</main>
+
+<script>
+  /* Pixel icons: '#' = main colour, 'o' = accent pixel (orange). Rendered as crisp SVG rects. */
+  var PX = {
+    arrow: ["..#####","....###","...####","..###.#",".###..#","###....",".#....."],
+    right: ["......#...","......##..","#########.","#########.","......##..","......#..."],
+    mail: ["##############","#o..........o#","#.o........o.#","#..o......o..#","#...o....o...#","#....o..o....#","#.....oo.....#","#............#","#............#","##############"],
+    github: ["..............","..##......##..","..###....###..","..##########..",".############.",".############.",".##oo####oo##.",".##oo####oo##.",".############.","..##########..","...########...","....#.##.#....","...##....##..."],
+    linkedin: ["##############","#............#","#.oo.........#","#.oo.........#","#............#","#.oo.oooooo..#","#.oo.oo..oo..#","#.oo.oo..oo..#","#.oo.oo..oo..#","#.oo.oo..oo..#","#.oo.oo..oo..#","#............#","##############"],
+    h1: ["##############","#............#","#.oo......oo.#","#.oo.....ooo.#","#.oo......oo.#","#.oooooo..oo.#","#.oo..oo..oo.#","#.oo..oo..oo.#","#.oo..oo..oo.#","#.oo..oo..oo.#","#.oo..oo..oo.#","#............#","##############"],
+    chat: ["....######....","..##......##..",".#..........#.",".#.oo.......#.","#..ooo.......#","#...oo.......#","#....oo......#","#.....oo.oo..#","#......oooo..#",".#.......oo.#.",".#..........#.","#.##......##..","##..######...."],
+    doc: ["########....","#......##...","#......#o#..","#......#oo#.","#......#####","#..........#","#.oooooo...#","#..........#","#.oooooooo.#","#..........#","#.oooooo...#","#..........#","#.oooo.....#","############"],
+    bug: ["..#.......#..","...#.....#...","....#####....","...#ooooo#...","#.#ooooooo#.#",".##ooooooo##.","..#ooooooo#..",".##ooooooo##.","#.#ooooooo#.#","...#ooooo#...","....#####...."],
+    shield: ["....####....","..##....##..","##........##","#..........#","#....oo....#","#...oooo...#","#....oo....#","#....oo....#",".#........#.",".#........#.","..#......#..","...##..##...",".....##....."],
+    chip: ["...#..#..#...","..#########..","..#.......#..","###.ooooo.###","..#.o...o.#..","###.o.o.o.###","..#.o...o.#..","###.ooooo.###","..#.......#..","..#########..","...#..#..#..."],
+    code: ["...#...o.#...","...#...o.#...","..#....o..#..",".#....o....#.","#.....o.....#",".#....o....#.","..#..o....#..","...#.o...#...","...#.o...#..."],
+    stack: ["############","#.o.o......#","############","............","############","#.o.o......#","############","............","############","#.o.o......#","############"],
+    flag: ["##.........","#oooooo.ooo","#oooooooooo","#ooooooooo.","#oooo.oooo.","#..........","#..........","#..........","#..........","#..........","##........."],
+    target: ["....###....","..##...##..",".#.......#.",".#..ooo..#.","#..o...o..#","#..o.o.o..#","#..o...o..#",".#..ooo..#.",".#.......#.","..##...##..","....###...."],
+    badge: [".##########.","#..........#","#.oooooooo.#","#..........#","#.oooooo...#","#..........#","#....##....#","#...#oo#...#",".####oo####.","....#..#....","...#....#...","..#......#.."],
+    cap: [".......##.......",".....##..##.....","...##......##...",".##..........##.","##............##",".##..........##.","...##......##.#.","...#.######..#..","...#oooooooo.#..","...#oooooooo.#..","....########..#.","..............#."]
+  };
+  function pixelSVG(rows) {
+    var w = 0, h = rows.length, out = "";
+    rows.forEach(function (r) { if (r.length > w) w = r.length; });
+    rows.forEach(function (row, y) {
+      var x = 0;
+      while (x < row.length) {
+        var c = row[x];
+        if (c === "#" || c === "o") {
+          var s = x; while (x < row.length && row[x] === c) x++;
+          out += '<rect' + (c === "o" ? ' class="a"' : '') + ' x="' + s + '" y="' + y + '" width="' + (x - s) + '" height="1"/>';
+        } else x++;
+      }
+    });
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">' + out + '</svg>';
+  }
+  document.querySelectorAll("[data-px]").forEach(function (el) {
+    var rows = PX[el.getAttribute("data-px")];
+    if (rows) el.insertAdjacentHTML("afterbegin", pixelSVG(rows));
+    if (!el.classList.contains("pi") && !el.classList.contains("arr")) el.classList.add("pi");
+  });
+
+  (function () {
+    var bar = document.getElementById("topbar");
+    function onScroll() { bar.classList.toggle("scrolled", window.scrollY > 8); }
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+    var links = {};
+    document.querySelectorAll('.top nav a[href^="#"]').forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (id) { links[id].removeAttribute("aria-current"); });
+        if (links[e.target.id]) links[e.target.id].setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+  })();
+
+  (function () {
+    var el = document.getElementById("clock");
+    var fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    function tick() { el.textContent = fmt.format(new Date()) + " IST"; }
+    tick(); setInterval(tick, 30000);
+  })();
+</script>
+</body>
+</html>
